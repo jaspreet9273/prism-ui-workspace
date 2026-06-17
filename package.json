@@ -1,0 +1,18 @@
+{
+    "name": "prism-ui-workspace",
+    "private": true,
+    "workspaces": [
+        "prism-ui",
+        "prism-ui-docs"
+    ],
+    "scripts": {
+        "dev": "npm run dev -w prism-ui & npm run dev -w prism-ui-docs",
+        "build": "npm run build -w prism-ui && npm run build -w prism-ui-docs",
+        "lint": "npm run lint -w prism-ui && npm run lint -w prism-ui-docs",
+        "typecheck": "npm run typecheck -w prism-ui && npm run typecheck -w prism-ui-docs",
+        "test": "npm run test -w prism-ui",
+        "storybook": "npm run storybook -w prism-ui",
+        "storybook:build": "npm run build-storybook -w prism-ui",
+        "clean": "rm -rf node_modules prism-ui/node_modules prism-ui-docs/node_modules"
+    }
+}

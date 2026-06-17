@@ -1,0 +1,70 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Introduction" />
+
+# PrismUI
+
+**Headless, accessible React component primitives.**  
+No styling opinions. No CSS lock-in. Infinite composability.
+
+---
+
+## What makes PrismUI different?
+
+Most component libraries hand you pre-styled components — which look great in demos,
+but become a constraint the moment your design needs to diverge.
+
+PrismUI separates two concerns that most libraries conflate:
+
+1. **Behaviour & accessibility** — keyboard interactions, ARIA attributes, focus management, state
+2. **Visual appearance** — colours, spacing, typography, borders
+
+PrismUI owns #1 entirely. You own #2 completely.
+
+---
+
+## How styling works
+
+Every rendered element exposes `data-*` attributes. Style them however you like:
+
+```css
+/* Plain CSS */
+button[data-variant="solid"] {
+  background: #4f46e5;
+  color: white;
+}
+button[data-variant="solid"][disabled] {
+  opacity: 0.5;
+}
+```
+
+```tsx
+// Tailwind (arbitrary variants)
+<Button className="[data-variant=solid]:bg-indigo-600 [data-variant=solid]:text-white" />
+```
+
+```tsx
+// CSS Modules
+import styles from "./Button.module.css";
+<Button className={styles.button} />;
+```
+
+---
+
+## Phase 1 Components
+
+| Component   | ARIA Pattern                        | Status   |
+| ----------- | ----------------------------------- | -------- |
+| **Button**  | Native button / polymorphic         | ✅ Ready |
+| **Input**   | Text input + label + descriptions   | ✅ Ready |
+| **Modal**   | Dialog (focus trap, Escape, portal) | ✅ Ready |
+| **Tooltip** | Tooltip (hover + focus, delay)      | ✅ Ready |
+| **Select**  | Combobox + Listbox                  | ✅ Ready |
+
+---
+
+## Explore the components
+
+Use the sidebar to browse each component's stories, live controls, and accessibility notes.
+
+Every story includes the **Accessibility panel** (A11y tab) powered by axe-core.
