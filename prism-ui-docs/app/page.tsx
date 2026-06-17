@@ -19,12 +19,6 @@ const features = [
       "Every component follows WAI-ARIA Authoring Practices. Keyboard nav, focus management, and ARIA attributes built in.",
   },
   {
-    icon: "🎭",
-    title: "First-class theming",
-    description:
-      "Swap brand colours, radius, shadows, and dark mode tokens via CSS custom properties. Four built-in themes included.",
-  },
-  {
     icon: "🔧",
     title: "Composable",
     description:
@@ -44,64 +38,103 @@ const features = [
   },
 ];
 
-const components = [
+const componentGroups = [
   {
-    name: "Button",
-    href: "/docs/button",
-    desc: "Polymorphic accessible button",
-    badge: "Stable" as const,
+    phase: "Phase 1 — Core",
+    items: [
+      {
+        name: "Button",
+        href: "/docs/button",
+        desc: "Polymorphic accessible button",
+      },
+      {
+        name: "Input",
+        href: "/docs/input",
+        desc: "Form input with ARIA wiring",
+      },
+      {
+        name: "Modal",
+        href: "/docs/modal",
+        desc: "Focus-trapped accessible dialog",
+      },
+      { name: "Tooltip", href: "/docs/tooltip", desc: "Hover + focus tooltip" },
+      {
+        name: "Select",
+        href: "/docs/select",
+        desc: "ARIA combobox + listbox dropdown",
+      },
+    ],
   },
   {
-    name: "Input",
-    href: "/docs/input",
-    desc: "Form input with ARIA wiring",
-    badge: "Stable" as const,
+    phase: "Phase 2 — Extended",
+    items: [
+      {
+        name: "Checkbox",
+        href: "/docs/checkbox",
+        desc: "Checkbox with indeterminate + group",
+      },
+      {
+        name: "Radio",
+        href: "/docs/radio",
+        desc: "Radio group with shared name",
+      },
+      {
+        name: "Switch",
+        href: "/docs/switch",
+        desc: "Toggle switch with role=switch",
+      },
+      { name: "Tabs", href: "/docs/tabs", desc: "ARIA tabs with keyboard nav" },
+      {
+        name: "Accordion",
+        href: "/docs/accordion",
+        desc: "Single + multiple expand modes",
+      },
+      {
+        name: "Popover",
+        href: "/docs/popover",
+        desc: "Non-modal contextual overlay",
+      },
+      {
+        name: "Toast",
+        href: "/docs/toast",
+        desc: "Notifications with aria-live",
+      },
+    ],
   },
   {
-    name: "Modal",
-    href: "/docs/modal",
-    desc: "Focus-trapped accessible dialog",
-    badge: "Stable" as const,
-  },
-  {
-    name: "Tooltip",
-    href: "/docs/tooltip",
-    desc: "Hover + focus tooltip",
-    badge: "Stable" as const,
-  },
-  {
-    name: "Select",
-    href: "/docs/select",
-    desc: "ARIA combobox + listbox dropdown",
-    badge: "Stable" as const,
-  },
-];
-
-const themingItems = [
-  {
-    name: "Overview",
-    href: "/docs/theming",
-    desc: "How the token system works",
-  },
-  {
-    name: "PrismProvider",
-    href: "/docs/theming/provider",
-    desc: "Context provider + hook API",
-  },
-  {
-    name: "createTheme",
-    href: "/docs/theming/create-theme",
-    desc: "Build your own theme",
-  },
-  {
-    name: "Built-in Themes",
-    href: "/docs/theming/built-in-themes",
-    desc: "Default, Ocean, Rose, Emerald",
-  },
-  {
-    name: "CSS Variables",
-    href: "/docs/theming/css-variables",
-    desc: "Full --prism-* reference",
+    phase: "Phase 3 — Primitives",
+    items: [
+      {
+        name: "Badge",
+        href: "/docs/badge",
+        desc: "Status label with dot indicator",
+      },
+      {
+        name: "Progress",
+        href: "/docs/progress",
+        desc: "Determinate + indeterminate bar",
+      },
+      {
+        name: "Slider",
+        href: "/docs/slider",
+        desc: "Single value + range two-thumb",
+      },
+      {
+        name: "Spinner",
+        href: "/docs/spinner",
+        desc: "Animated loading indicator",
+      },
+      {
+        name: "Avatar",
+        href: "/docs/avatar",
+        desc: "Image with initials fallback + group",
+      },
+      {
+        name: "Separator",
+        href: "/docs/separator",
+        desc: "Horizontal + vertical divider",
+      },
+    ],
   },
 ];
 
@@ -113,13 +146,27 @@ const usageCode = `import { PrismProvider, Button, oceanTheme } from "prism-ui";
   <Button variant="solid">Hello PrismUI</Button>
 </PrismProvider>`;
 
+const ArrowIcon = () => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    className="text-[var(--text-muted)] group-hover:text-brand-500 transition-colors shrink-0 ml-3"
+  >
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+);
+
 export default function HomePage() {
   return (
     <div className="animate-fade-in">
       {/* Hero */}
       <div className="mb-14">
         <Badge variant="new" className="mb-5">
-          v1.0.0 — Theming system added
+          v1.0.0 — 18 components across 3 phases
         </Badge>
         <h1 className="text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-4 leading-tight">
           Headless React primitives.
@@ -130,8 +177,7 @@ export default function HomePage() {
         </h1>
         <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mb-8">
           PrismUI gives you the logic, keyboard behaviour, and ARIA wiring of
-          production-grade UI components — with zero styling opinions and a
-          powerful theming system built on CSS custom properties.
+          production-grade UI components — with zero styling opinions.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link
@@ -149,12 +195,6 @@ export default function HomePage() {
             >
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-          </Link>
-          <Link
-            href="/docs/theming"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-all hover:bg-[var(--bg-muted)]"
-          >
-            Theming guide
           </Link>
         </div>
       </div>
@@ -188,88 +228,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Theming section */}
+      {/* Components — all 3 phases */}
       <section className="mb-14">
-        <div className="flex items-center gap-3 mb-5">
-          <h2 className="text-xl font-bold text-[var(--text-primary)] tracking-tight">
-            Theming
-          </h2>
-          <Badge variant="new">New</Badge>
-        </div>
-        <p className="text-sm text-[var(--text-secondary)] mb-5 leading-relaxed max-w-xl">
-          Four built-in themes, a token system built on CSS custom properties,
-          and a
-          <code className="font-mono text-xs bg-[var(--bg-muted)] px-1 py-0.5 rounded mx-1">
-            createTheme()
-          </code>
-          factory for deep-merge custom themes.
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {themingItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all hover:border-brand-300 hover:bg-brand-50/50 dark:hover:border-brand-700 dark:hover:bg-brand-950/20"
-            >
-              <div>
-                <p className="font-semibold text-[var(--text-primary)] group-hover:text-brand-700 dark:group-hover:text-brand-300 transition-colors text-sm">
-                  {item.name}
-                </p>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  {item.desc}
-                </p>
-              </div>
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="text-[var(--text-muted)] group-hover:text-brand-500 transition-colors shrink-0 ml-3"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Components */}
-      <section className="mb-14">
-        <h2 className="text-xl font-bold text-[var(--text-primary)] mb-5 tracking-tight">
+        <h2 className="text-xl font-bold text-[var(--text-primary)] mb-6 tracking-tight">
           Components
         </h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {components.map((c) => (
-            <Link
-              key={c.name}
-              href={c.href}
-              className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all hover:border-brand-300 hover:bg-brand-50/50 dark:hover:border-brand-700 dark:hover:bg-brand-950/20"
-            >
-              <div>
-                <p className="font-semibold text-[var(--text-primary)] group-hover:text-brand-700 dark:group-hover:text-brand-300 transition-colors">
-                  {c.name}
-                </p>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  {c.desc}
-                </p>
+        <div className="space-y-8">
+          {componentGroups.map((group) => (
+            <div key={group.phase}>
+              <div className="flex items-center gap-3 mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+                  {group.phase}
+                </h3>
+                <div className="flex-1 h-px bg-[var(--border)]" />
+                <Badge variant="stable">Stable</Badge>
               </div>
-              <div className="flex items-center gap-2">
-                <Badge variant="stable">{c.badge}</Badge>
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-[var(--text-muted)] group-hover:text-brand-500 transition-colors"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {group.items.map((c) => (
+                  <Link
+                    key={c.name}
+                    href={c.href}
+                    className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 transition-all hover:border-brand-300 hover:bg-brand-50/50 dark:hover:border-brand-700 dark:hover:bg-brand-950/20"
+                  >
+                    <div>
+                      <p className="font-semibold text-[var(--text-primary)] group-hover:text-brand-700 dark:group-hover:text-brand-300 transition-colors text-sm">
+                        {c.name}
+                      </p>
+                      <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                        {c.desc}
+                      </p>
+                    </div>
+                    <ArrowIcon />
+                  </Link>
+                ))}
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
